@@ -1,0 +1,19 @@
+# credentials - never commit
+secrets/
+.env
+*.json.key
+
+# runtime state and recordings
+data/
+*.wav
+usage.json
+last_request.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor backups
+*.bak*

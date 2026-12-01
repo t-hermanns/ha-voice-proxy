@@ -1,0 +1,252 @@
+{
+ "summaries": [
+  {
+   "model": "gemini",
+   "n": 10,
+   "ok": 9,
+   "t1_med": 1.1197033050702885,
+   "t1_p90": 3.5586601720890028,
+   "total_med": 3.439629491069354,
+   "total_p90": 18.282324058050275,
+   "tokens_per_cmd": 4354.5,
+   "prompt_tokens": 2098.1
+  }
+ ],
+ "results": {
+  "gemini": [
+   {
+    "text": "Mach das Licht in der Küche an",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassTurnOn",
+      "args": {
+       "domain": [
+        "light"
+       ],
+       "name": "Küchenlicht"
+      }
+     }
+    ],
+    "t1": 3.527810597093776,
+    "tok1": 2120,
+    "prompt1": 2095,
+    "server1": null,
+    "t2": 3.7897635230328888,
+    "tok2": 2191,
+    "answer": "Das Küchenlicht wurde eingeschaltet.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Schalte die Stehlampe aus",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassTurnOff",
+      "args": {
+       "domain": [
+        "light"
+       ],
+       "name": "Stehlampe"
+      }
+     }
+    ],
+    "t1": 1.88280710298568,
+    "tok1": 2122,
+    "prompt1": 2096,
+    "server1": null,
+    "t2": 2.916924755088985,
+    "tok2": 2196,
+    "answer": "Die Stehlampe wurde ausgeschaltet.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Dimm das Deckenlicht im Wohnzimmer auf 30 Prozent",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassLightSet",
+      "args": {
+       "brightness": 30,
+       "name": "Deckenlicht Wohnzimmer"
+      }
+     }
+    ],
+    "t1": 3.8363063470460474,
+    "tok1": 2128,
+    "prompt1": 2102,
+    "server1": null,
+    "t2": 10.485030049923807,
+    "tok2": 2210,
+    "answer": "Das Deckenlicht im Wohnzimmer wurde auf 30 Prozent gedimmt.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Stell die Heizung im Bad auf 22 Grad",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassClimateSetTemperature",
+      "args": {
+       "area": "Bad",
+       "temperature": 22
+      }
+     }
+    ],
+    "t1": 3.441746191121638,
+    "tok1": 2123,
+    "prompt1": 2100,
+    "server1": null,
+    "t2": 3.673147412016988,
+    "tok2": 2199,
+    "answer": "Die Heizung im Bad wurde auf 22 Grad eingestellt.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Fahr das Rollo im Schlafzimmer halb runter",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassSetPosition",
+      "args": {
+       "position": 50,
+       "name": "Rollo Schlafzimmer"
+      }
+     }
+    ],
+    "t1": 1.1103964580688626,
+    "tok1": 2123,
+    "prompt1": 2098,
+    "server1": null,
+    "t2": 0.7495590799953789,
+    "tok2": 2203,
+    "answer": "Das Rollo im Schlafzimmer wurde auf 50 Prozent gefahren.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Mach Filmabend im Wohnzimmer mit 20 Prozent Helligkeit",
+    "ok": true,
+    "calls": [
+     {
+      "name": "szene_setzen",
+      "args": {
+       "raum": "wohnzimmer",
+       "helligkeit": 20,
+       "szene": "film"
+      }
+     }
+    ],
+    "t1": 1.0266401988919824,
+    "tok1": 2133,
+    "prompt1": 2102,
+    "server1": null,
+    "t2": 52.90457280888222,
+    "tok2": 2176,
+    "answer": "Ich habe den Filmabend im Wohnzimmer mit 20 Prozent Helligkeit gestartet.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Ich will im Arbeitszimmer lesen, mach mal passendes Licht",
+    "ok": true,
+    "calls": [
+     {
+      "name": "szene_setzen",
+      "args": {
+       "raum": "arbeitszimmer",
+       "szene": "lesen"
+      }
+     }
+    ],
+    "t1": 1.1290101520717144,
+    "tok1": 2126,
+    "prompt1": 2100,
+    "server1": null,
+    "t2": 0.9505169719923288,
+    "tok2": 2165,
+    "answer": "Ich habe die Lesebeleuchtung im Arbeitszimmer für dich eingeschaltet.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Ist die Haustür abgeschlossen?",
+    "ok": true,
+    "calls": [
+     {
+      "name": "GetLiveContext",
+      "args": {}
+     }
+    ],
+    "t1": 0.9488362348638475,
+    "tok1": 2105,
+    "prompt1": 2095,
+    "server1": null,
+    "t2": 1.0071158988866955,
+    "tok2": 2609,
+    "answer": "Ja, die Haustür ist aktuell abgeschlossen.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Stell einen Timer auf 10 Minuten",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassStartTimer",
+      "args": {
+       "minutes": 10
+      }
+     }
+    ],
+    "t1": 0.9984302420634776,
+    "tok1": 2113,
+    "prompt1": 2097,
+    "server1": null,
+    "t2": 0.9171199859119952,
+    "tok2": 2186,
+    "answer": "Der Timer wurde auf 10 Minuten gestellt.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   },
+   {
+    "text": "Mach im Erdgeschoss alle Lichter aus",
+    "ok": false,
+    "calls": [
+     {
+      "name": "HassTurnOff",
+      "args": {
+       "domain": [
+        "light"
+       ],
+       "area": "Wohnzimmer"
+      }
+     }
+    ],
+    "t1": 0.8822402351070195,
+    "tok1": 2121,
+    "prompt1": 2096,
+    "server1": null,
+    "t2": 0.9531206330284476,
+    "tok2": 2196,
+    "answer": "Ich habe alle Lichter im Wohnzimmer ausgeschaltet.",
+    "ratelimit": {},
+    "server2": null,
+    "extra_calls": 0
+   }
+  ]
+ }
+}

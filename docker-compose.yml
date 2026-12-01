@@ -1,0 +1,55 @@
+# Portainer stack "voice-proxy". Images are built on the Pi beforehand:
+#   cd ~/voice-proxy && docker build -t voice-proxy-stt:local stt && docker build -t voice-proxy-llm:local llm
+# HA: Wyoming (STT) -> 127.0.0.1:10300, Ollama (Konversation) -> http://127.0.0.1:11434, Modell router:latest
+services:
+  stt:
+    image: voice-proxy-stt:local
+    container_name: voice-proxy-stt
+    restart: unless-stopped
+    network_mode: host          # listens on 127.0.0.1 only (10300 Wyoming, 10301 status)
+    mem_limit: 160m
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket,urllib.request;socket.create_connection(('127.0.0.1',10300),3).close();urllib.request.urlopen('http://127.0.0.1:10301/status',timeout=3)\""]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}          # set in Portainer: Environment variables
+      GOOGLE_MONTHLY_LIMIT_SECONDS: "3480"       # 58 of 60 free minutes
+      MAX_GOOGLE_AUDIO_SECONDS: "30"
+      GOOGLE_MODEL: latest_short
+      GEMINI_MODEL: gemini-3.1-flash-lite
+      LANGUAGE: de-DE
+      TZ: Europe/Berlin
+    volumes:
+      - ./secrets:/secrets:ro   # google-sa.json, groq_key
+      - stt-data:/data
+
+  llm:
+    image: voice-proxy-llm:local
+    container_name: voice-proxy-llm
+    restart: unless-stopped
+    network_mode: host          # listens on 127.0.0.1:11434 only (Ollama API + /status)
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:11434/status',timeout=3)\""]
+      interval: 60s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      CHAIN: "groq:openai/gpt-oss-120b,groq:openai/gpt-oss-20b,gemini:gemini-3.1-flash-lite"
+      GROQ_TIMEOUT: "5"
+      GEMINI_TIMEOUT: "12"
+      TZ: Europe/Berlin
+    volumes:
+      - ./secrets:/secrets:ro
+      - llm-data:/data
+
+volumes:
+  stt-data:
+    name: voice-proxy-stt-data   # feste Namen, kein Stack-Präfix
+  llm-data:
+    name: voice-proxy-llm-data

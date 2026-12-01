@@ -1,0 +1,39 @@
+System-Prompt: 2338 Zeichen, 14 Tools, 10 Befehle x 1 Durchläufe
+
+== qwen3.8-27b (qwen/qwen3.8-27b)
+  OK  R1 0.63s  R2 0.35s   5302 tok  'Mach das Licht in der Küche an'
+       -> HassTurnOn({"area": "Küche", "domain": ["light"]})
+       => 'Das Küchenlicht ist jetzt an.'
+  OK  R1 0.47s  R2 0.39s   5305 tok  'Schalte die Stehlampe aus'
+       -> HassTurnOff({"domain": ["light"], "name": "Stehlampe"})
+       => 'Die Stehlampe ist ausgeschaltet.'
+  OK  R1 0.69s  R2 0.56s   5325 tok  'Dimm das Deckenlicht im Wohnzimmer auf 30 Prozent'
+       -> HassLightSet({"brightness": 30, "name": "Deckenlicht Wohnzimmer"})
+       => 'Das Deckenlicht im Wohnzimmer ist jetzt auf 30 Prozent gedimmt.'
+  OK  R1 0.61s  R2 0.43s   5320 tok  'Stell die Heizung im Bad auf 22 Grad'
+       -> HassClimateSetTemperature({"name": "Heizung Bad", "temperature": 22})
+       => 'Die Heizung im Bad ist jetzt auf 22 Grad eingestellt.'
+  OK  R1 0.50s  R2 0.46s   5310 tok  'Fahr das Rollo im Schlafzimmer halb runter'
+       -> HassSetPosition({"name": "Rollo Schlafzimmer", "position": 50})
+       => 'Das Rollo im Schlafzimmer ist jetzt halb heruntergefahren.'
+  OK  R1 0.55s  R2 0.38s   5311 tok  'Mach Filmabend im Wohnzimmer mit 20 Prozent Helligkeit'
+       -> szene_setzen({"helligkeit": 20, "raum": "wohnzimmer", "szene": "film"})
+       => 'Die Filmszene ist im Wohnzimmer mit 20 Prozent Helligkeit aktiviert.'
+  OK  R1 0.44s  R2 0.49s   5273 tok  'Ich will im Arbeitszimmer lesen, mach mal passendes Licht'
+       -> szene_setzen({"raum": "arbeitszimmer", "szene": "lesen"})
+       => 'Die Leseszene im Arbeitszimmer ist jetzt aktiv.'
+  OK  R1 5.22s  R2 0.97s   5610 tok  'Ist die Haustür abgeschlossen?'
+       -> GetLiveContext({})
+       => 'Ja, die Haustür ist abgeschlossen.'
+  XX  R1 1.17s  R2 0.40s   5266 tok  'Stell einen Timer auf 10 Minuten'
+       -> HassStartTimer({})
+       => 'Der Timer wurde auf 10 Minuten gestellt.'
+  XX  R1 0.93s  R2 0.59s   5343 tok  'Mach im Erdgeschoss alle Lichter aus'
+       -> HassTurnOff({"area": "Wohnzimmer", "domain": ["light"]})
+       => ''
+  Rate-Limit-Header: {'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '981', 'x-ratelimit-remaining-tokens': '5383', 'x-ratelimit-reset-requests': '27m21.6s', 'x-ratelimit-reset-tokens': '19.627s'}
+
+Modell             OK  R1 med  R1 p90  ges med  ges p90  Prompt  Tok/Bef  Bef/min  Bef/Tag
+qwen3.8-27b     8/10     0.62    1.58     1.01     2.03    2573     5336      1.5       37
+
+Details: res-qwen3.8-27b.json

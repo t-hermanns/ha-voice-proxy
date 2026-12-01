@@ -1,0 +1,39 @@
+System-Prompt: 2338 Zeichen, 14 Tools, 10 Befehle x 1 Durchläufe
+
+== gpt-oss-20b (openai/gpt-oss-20b)
+  OK  R1 0.37s  R2 0.64s   3208 tok  'Mach das Licht in der Küche an'
+       -> HassTurnOn({"area": "Küche", "domain": ["light"]})
+       => 'Licht in der Küche ist jetzt an.'
+  OK  R1 0.48s  R2 0.62s   3199 tok  'Schalte die Stehlampe aus'
+       -> HassTurnOff({"name": "Stehlampe"})
+       => 'Stehlampe ausgeschaltet.'
+  XX  R1 0.30s  R2 0.28s   3210 tok  'Dimm das Deckenlicht im Wohnzimmer auf 30 Prozent'
+       -> HassLightSet({"area": "Wohnzimmer", "brightness": 30})
+       => 'Deckenlicht im Wohnzimmer auf 30\u202f% gedimmt.'
+  OK  R1 0.43s  R2 0.36s   3209 tok  'Stell die Heizung im Bad auf 22 Grad'
+       -> HassClimateSetTemperature({"area": "Bad", "temperature": 22})
+       => 'Die Heizung im Bad wurde auf 22\u202fGrad eingestellt.'
+  OK  R1 0.51s  R2 0.24s   3208 tok  'Fahr das Rollo im Schlafzimmer halb runter'
+       -> HassSetPosition({"area": "Schlafzimmer", "name": "Rollo Schlafzimmer", "position": 50})
+       => 'Rollo Schlafzimmer wurde auf 50\u202f% heruntergefahren.'
+  OK  R1 0.52s  R2 0.50s   3194 tok  'Mach Filmabend im Wohnzimmer mit 20 Prozent Helligkeit'
+       -> szene_setzen({"helligkeit": 20, "raum": "wohnzimmer", "szene": "film"})
+       => 'Filmabend im Wohnzimmer mit 20\u202f% Helligkeit gestartet.'
+  OK  R1 0.52s  R2 0.30s   3194 tok  'Ich will im Arbeitszimmer lesen, mach mal passendes Licht'
+       -> szene_setzen({"raum": "arbeitszimmer", "szene": "lesen"})
+       => 'Licht im Arbeitszimmer auf Leseszene eingestellt.'
+  OK  R1 0.28s  R2 0.26s   3534 tok  'Ist die Haustür abgeschlossen?'
+       -> GetLiveContext({})
+       => 'Ja, die Haustür ist abgeschlossen.'
+  OK  R1 0.43s  R2 0.43s   3183 tok  'Stell einen Timer auf 10 Minuten'
+       -> HassStartTimer({"minutes": 10})
+       => 'Timer auf 10 Minuten gestellt.'
+  XX  R1 0.43s  R2 0.45s   3221 tok  'Mach im Erdgeschoss alle Lichter aus'
+       -> HassTurnOff({"area": "Wohnzimmer", "domain": ["light"]})
+       => 'Alle Lichter im Erdgeschoss wurden ausgeschaltet.'
+  Rate-Limit-Header: {'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '981', 'x-ratelimit-remaining-tokens': '3429', 'x-ratelimit-reset-requests': '27m21.6s', 'x-ratelimit-reset-tokens': '34.282s'}
+
+Modell             OK  R1 med  R1 p90  ges med  ges p90  Prompt  Tok/Bef  Bef/min  Bef/Tag
+gpt-oss-20b     8/10     0.43    0.52     0.84     1.03    1522     3236      2.5       62
+
+Details: res-gpt-oss-20b.json

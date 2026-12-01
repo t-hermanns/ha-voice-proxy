@@ -1,0 +1,322 @@
+{
+ "summaries": [
+  {
+   "model": "qwen3.8-27b",
+   "n": 10,
+   "ok": 8,
+   "t1_med": 0.6209593280218542,
+   "t1_p90": 1.5769843086367459,
+   "total_med": 1.0073828380554914,
+   "total_p90": 2.0297225555172176,
+   "tokens_per_cmd": 5336.5,
+   "prompt_tokens": 2572.9,
+   "cmds_per_min": 1.4991099034948,
+   "cmds_per_day": 37.47774758737
+  }
+ ],
+ "results": {
+  "qwen3.8-27b": [
+   {
+    "text": "Mach das Licht in der Küche an",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassTurnOn",
+      "args": {
+       "area": "Küche",
+       "domain": [
+        "light"
+       ]
+      }
+     }
+    ],
+    "t1": 0.6301455330103636,
+    "tok1": 2615,
+    "prompt1": 2571,
+    "server1": 0.342753436,
+    "t2": 0.3470175520051271,
+    "tok2": 2687,
+    "answer": "Das Küchenlicht ist jetzt an.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "999",
+     "x-ratelimit-remaining-tokens": "5296",
+     "x-ratelimit-reset-requests": "1m26.4s",
+     "x-ratelimit-reset-tokens": "20.28s"
+    },
+    "server2": 0.239858295,
+    "extra_calls": 0
+   },
+   {
+    "text": "Schalte die Stehlampe aus",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassTurnOff",
+      "args": {
+       "domain": [
+        "light"
+       ],
+       "name": "Stehlampe"
+      }
+     }
+    ],
+    "t1": 0.4730018707923591,
+    "tok1": 2615,
+    "prompt1": 2570,
+    "server1": 0.334285658,
+    "t2": 0.3942476590164006,
+    "tok2": 2690,
+    "answer": "Die Stehlampe ist ausgeschaltet.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "997",
+     "x-ratelimit-remaining-tokens": "5422",
+     "x-ratelimit-reset-requests": "4m19.2s",
+     "x-ratelimit-reset-tokens": "19.334s"
+    },
+    "server2": 0.211020347,
+    "extra_calls": 0
+   },
+   {
+    "text": "Dimm das Deckenlicht im Wohnzimmer auf 30 Prozent",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassLightSet",
+      "args": {
+       "brightness": 30,
+       "name": "Deckenlicht Wohnzimmer"
+      }
+     }
+    ],
+    "t1": 0.6904319860041142,
+    "tok1": 2620,
+    "prompt1": 2576,
+    "server1": 0.344958367,
+    "t2": 0.555547903990373,
+    "tok2": 2705,
+    "answer": "Das Deckenlicht im Wohnzimmer ist jetzt auf 30 Prozent gedimmt.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "995",
+     "x-ratelimit-remaining-tokens": "5380",
+     "x-ratelimit-reset-requests": "7m12s",
+     "x-ratelimit-reset-tokens": "19.65s"
+    },
+    "server2": 0.23457437,
+    "extra_calls": 0
+   },
+   {
+    "text": "Stell die Heizung im Bad auf 22 Grad",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassClimateSetTemperature",
+      "args": {
+       "name": "Heizung Bad",
+       "temperature": 22
+      }
+     }
+    ],
+    "t1": 0.6117731230333447,
+    "tok1": 2619,
+    "prompt1": 2574,
+    "server1": 0.326333744,
+    "t2": 0.4258294680621475,
+    "tok2": 2701,
+    "answer": "Die Heizung im Bad ist jetzt auf 22 Grad eingestellt.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "993",
+     "x-ratelimit-remaining-tokens": "5381",
+     "x-ratelimit-reset-requests": "10m4.8s",
+     "x-ratelimit-reset-tokens": "19.642s"
+    },
+    "server2": 0.232055,
+    "extra_calls": 0
+   },
+   {
+    "text": "Fahr das Rollo im Schlafzimmer halb runter",
+    "ok": true,
+    "calls": [
+     {
+      "name": "HassSetPosition",
+      "args": {
+       "name": "Rollo Schlafzimmer",
+       "position": 50
+      }
+     }
+    ],
+    "t1": 0.5041764979250729,
+    "tok1": 2615,
+    "prompt1": 2572,
+    "server1": 0.319820882,
+    "t2": 0.4581559088546783,
+    "tok2": 2695,
+    "answer": "Das Rollo im Schlafzimmer ist jetzt halb heruntergefahren.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "991",
+     "x-ratelimit-remaining-tokens": "5296",
+     "x-ratelimit-reset-requests": "12m57.599s",
+     "x-ratelimit-reset-tokens": "20.28s"
+    },
+    "server2": 0.242464559,
+    "extra_calls": 0
+   },
+   {
+    "text": "Mach Filmabend im Wohnzimmer mit 20 Prozent Helligkeit",
+    "ok": true,
+    "calls": [
+     {
+      "name": "szene_setzen",
+      "args": {
+       "helligkeit": 20,
+       "raum": "wohnzimmer",
+       "szene": "film"
+      }
+     }
+    ],
+    "t1": 0.5468720949720591,
+    "tok1": 2632,
+    "prompt1": 2577,
+    "server1": 0.334688701,
+    "t2": 0.38423314690589905,
+    "tok2": 2679,
+    "answer": "Die Filmszene ist im Wohnzimmer mit 20 Prozent Helligkeit aktiviert.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "989",
+     "x-ratelimit-remaining-tokens": "5380",
+     "x-ratelimit-reset-requests": "15m50.4s",
+     "x-ratelimit-reset-tokens": "19.65s"
+    },
+    "server2": 0.238438254,
+    "extra_calls": 0
+   },
+   {
+    "text": "Ich will im Arbeitszimmer lesen, mach mal passendes Licht",
+    "ok": true,
+    "calls": [
+     {
+      "name": "szene_setzen",
+      "args": {
+       "raum": "arbeitszimmer",
+       "szene": "lesen"
+      }
+     }
+    ],
+    "t1": 0.4401163018774241,
+    "tok1": 2617,
+    "prompt1": 2575,
+    "server1": 0.273097256,
+    "t2": 0.4872618177905679,
+    "tok2": 2656,
+    "answer": "Die Leseszene im Arbeitszimmer ist jetzt aktiv.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "987",
+     "x-ratelimit-remaining-tokens": "5381",
+     "x-ratelimit-reset-requests": "18m43.2s",
+     "x-ratelimit-reset-tokens": "19.642s"
+    },
+    "server2": 0.227021955,
+    "extra_calls": 0
+   },
+   {
+    "text": "Ist die Haustür abgeschlossen?",
+    "ok": true,
+    "calls": [
+     {
+      "name": "GetLiveContext",
+      "args": {}
+     }
+    ],
+    "t1": 5.216126114828512,
+    "tok1": 2586,
+    "prompt1": 2570,
+    "server1": 0.495941466,
+    "t2": 0.9689480969682336,
+    "tok2": 3024,
+    "answer": "Ja, die Haustür ist abgeschlossen.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "985",
+     "x-ratelimit-remaining-tokens": "5375",
+     "x-ratelimit-reset-requests": "21m36s",
+     "x-ratelimit-reset-tokens": "19.687s"
+    },
+    "server2": 0.288408436,
+    "extra_calls": 0
+   },
+   {
+    "text": "Stell einen Timer auf 10 Minuten",
+    "ok": false,
+    "calls": [
+     {
+      "name": "HassStartTimer",
+      "args": {}
+     }
+    ],
+    "t1": 1.1726352190598845,
+    "tok1": 2602,
+    "prompt1": 2572,
+    "server1": 0.248539461,
+    "t2": 0.3953815968707204,
+    "tok2": 2664,
+    "answer": "Der Timer wurde auf 10 Minuten gestellt.",
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "983",
+     "x-ratelimit-remaining-tokens": "5384",
+     "x-ratelimit-reset-requests": "24m28.8s",
+     "x-ratelimit-reset-tokens": "19.62s"
+    },
+    "server2": 0.260282942,
+    "extra_calls": 0
+   },
+   {
+    "text": "Mach im Erdgeschoss alle Lichter aus",
+    "ok": false,
+    "calls": [
+     {
+      "name": "HassTurnOff",
+      "args": {
+       "area": "Wohnzimmer",
+       "domain": [
+        "light"
+       ]
+      }
+     }
+    ],
+    "t1": 0.9256698421668261,
+    "tok1": 2617,
+    "prompt1": 2572,
+    "server1": 0.311301002,
+    "t2": 0.5854825051501393,
+    "tok2": 2726,
+    "answer": null,
+    "ratelimit": {
+     "x-ratelimit-limit-requests": "1000",
+     "x-ratelimit-limit-tokens": "8000",
+     "x-ratelimit-remaining-requests": "981",
+     "x-ratelimit-remaining-tokens": "5383",
+     "x-ratelimit-reset-requests": "27m21.6s",
+     "x-ratelimit-reset-tokens": "19.627s"
+    },
+    "server2": 0.358395124,
+    "extra_calls": 1
+   }
+  ]
+ }
+}

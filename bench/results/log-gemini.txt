@@ -1,0 +1,40 @@
+System-Prompt: 2338 Zeichen, 14 Tools, 10 Befehle x 1 Durchläufe
+
+== gemini (gemini-3.1-flash-lite)
+  OK  R1 3.53s  R2 3.79s   4311 tok  'Mach das Licht in der Küche an'
+       -> HassTurnOn({"domain": ["light"], "name": "Küchenlicht"})
+       => 'Das Küchenlicht wurde eingeschaltet.'
+  OK  R1 1.88s  R2 2.92s   4318 tok  'Schalte die Stehlampe aus'
+       -> HassTurnOff({"domain": ["light"], "name": "Stehlampe"})
+       => 'Die Stehlampe wurde ausgeschaltet.'
+  OK  R1 3.84s  R2 10.49s   4338 tok  'Dimm das Deckenlicht im Wohnzimmer auf 30 Prozent'
+       -> HassLightSet({"brightness": 30, "name": "Deckenlicht Wohnzimmer"})
+       => 'Das Deckenlicht im Wohnzimmer wurde auf 30 Prozent gedimmt.'
+  OK  R1 3.44s  R2 3.67s   4322 tok  'Stell die Heizung im Bad auf 22 Grad'
+       -> HassClimateSetTemperature({"area": "Bad", "temperature": 22})
+       => 'Die Heizung im Bad wurde auf 22 Grad eingestellt.'
+    ! HTTP 503, warte 10s: [{"error": {"code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    ! HTTP 503, warte 10s: [{"error": {"code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+  OK  R1 1.11s  R2 0.75s   4326 tok  'Fahr das Rollo im Schlafzimmer halb runter'
+       -> HassSetPosition({"position": 50, "name": "Rollo Schlafzimmer"})
+       => 'Das Rollo im Schlafzimmer wurde auf 50 Prozent gefahren.'
+  OK  R1 1.03s  R2 52.90s   4309 tok  'Mach Filmabend im Wohnzimmer mit 20 Prozent Helligkeit'
+       -> szene_setzen({"raum": "wohnzimmer", "helligkeit": 20, "szene": "film"})
+       => 'Ich habe den Filmabend im Wohnzimmer mit 20 Prozent Helligkeit gestartet.'
+  OK  R1 1.13s  R2 0.95s   4291 tok  'Ich will im Arbeitszimmer lesen, mach mal passendes Licht'
+       -> szene_setzen({"raum": "arbeitszimmer", "szene": "lesen"})
+       => 'Ich habe die Lesebeleuchtung im Arbeitszimmer für dich eingeschaltet.'
+  OK  R1 0.95s  R2 1.01s   4714 tok  'Ist die Haustür abgeschlossen?'
+       -> GetLiveContext({})
+       => 'Ja, die Haustür ist aktuell abgeschlossen.'
+  OK  R1 1.00s  R2 0.92s   4299 tok  'Stell einen Timer auf 10 Minuten'
+       -> HassStartTimer({"minutes": 10})
+       => 'Der Timer wurde auf 10 Minuten gestellt.'
+  XX  R1 0.88s  R2 0.95s   4317 tok  'Mach im Erdgeschoss alle Lichter aus'
+       -> HassTurnOff({"domain": ["light"], "area": "Wohnzimmer"})
+       => 'Ich habe alle Lichter im Wohnzimmer ausgeschaltet.'
+
+Modell             OK  R1 med  R1 p90  ges med  ges p90  Prompt  Tok/Bef  Bef/min  Bef/Tag
+gemini          9/10     1.12    3.56     3.44    18.28    2098     4354        -        -
+
+Details: res-gemini.json
